@@ -62,5 +62,6 @@ head's "enabled" value.
 These are the keyword properties for head objects
 
 | Key | Type | Default | Comment |
-| head | booelan | n/a | Implicitly only ever used in the "true" state. |
+| --- | ---- | ------- | ------- |
+| head | boolean | n/a | Implicitly only ever used in the "true" state. |
 
