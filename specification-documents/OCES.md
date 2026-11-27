@@ -10,7 +10,7 @@ To be written
 
 We propose a set of additional glTF primitives, implemented as extensions, that mirror the four primitives defined in the *OCES Primitives* section.
 
-PICTURE
+![OCES extension filetype structure](https://github.com/BrainBeatsBrawn/open-compound-eye-standard/blob/main/specification-documents/images/filetype-structure-v2.png?raw=true)
 
 Caption: An extended OCES-glTF object map. In green is listed the standard glTF hierarchy, in orange the
 additional objects outlined within this extension. Rounded rectangles indicate objects, squared rectangles
