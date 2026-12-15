@@ -10,58 +10,61 @@ To be written
 
 We propose a set of additional glTF primitives, implemented as extensions, that mirror the four primitives defined in the *OCES Primitives* section.
 
-![OCES extension filetype structure](https://github.com/BrainBeatsBrawn/open-compound-eye-standard/blob/main/specification-documents/images/filetype-structure-v2.png?raw=true)
+![OCES extension filetype structure](https://github.com/BrainBeatsBrawn/open-compound-eye-standard/blob/main/specification-documents/images/filetype-structure-v3.png?raw=true)
 
 Caption: An extended OCES-glTF object map. In green is listed the standard glTF hierarchy, in orange the
-additional objects outlined within this extension. Rounded rectangles indicate objects, squared rectangles
-indicate types of an object (for instance eye objects can be one of three types: point-ommatidial, surfacemesh, or
-spherical). Black solid arrows indicate when one object references one or more of the pointed-to objects. Grey
-dashed lines indicate when an object depends on the data of another (mirror planes use their associated head
-object's coordinate system, and each eye type determines which ommatidial property types they can use).
+additional objects outlined within this extension. Rounded rectangles indicate objects.
+Black solid arrows indicate when one object references one or more of the pointed-to objects. Grey
+dashed lines indicate when an object depends on the data of another (mirror planes use the OCES
+coordinate system, and each eye type determines which ommatidial property types they can use).
 
-The above diagram shows an adapted copy of the glTF objects diagram (provided in
-Appendix B), with a number of additional objects defined in orange that make up the OCES
-extension. Below, each of these objects are examined and their properties listed.
+### Extensions section
 
-### Head
+OCES requires a root-level extensions section whcih holds metadata such as the program that generated the OCES file and a creation datestamp.
 
-As a head object is a simple grouping indicator, it is essentially just a specialised node, so all
-that is needed to define a head object is a "head" keyword property holding the value of true
-in the node's OCES extension definition:
+This is the example C. Velox OCES file's extensions
 
 ```json
 ...
-"nodes" : [
-  {
-    "name" : "head-example",
-    ...
-    "extensions" : {
-      "OCES_eyes" : {
-        "head" : true,
-        "enabled" : true,
+  "extensions" : {
+    "OCES" : {
+      "generator" : { "program" : "oces::writer", "version" : "0.1" },
+      "creationDatetime" : "2026-05-13T19:56:00Z",
+      "version" : "0.1",
+      "mirrorPlanes" : [
+        { "normal" : "X", "position" : [0,0,0] }
+      ],
+      "name" : "cvelox1_mm",
+      "species" : "Cataglyphis Velox",
+      "length_units" : "mm",
+      "eyes" : [
+      {
+        "ommatidialProperties" : {
+          "POSITION" : 0,
+          "ORIENTATION" : 1,
+          "FOCAL_OFFSET" : 2,
+          "DIAMETER" : 3
+        }
       }
+      ],
+      "ommatidialProperties" : [
+        { "type" : "ACCESSOR", "value" : 0 },
+        { "type" : "ACCESSOR", "value" : 1 },
+        { "type" : "ACCESSOR", "value" : 2 },
+        { "type" : "ACCESSOR", "value" : 4 }
+      ]
     }
-  }
-],
+  },
+...
 ```
 
-This allows any arbitrary node to be defined as a head object. It is expected that no head
-objects will be defined as descendants of any head object, and that all eye objects will be
-attached as descendants of a head object, so that any eye can simply search upward
-through the scene graph to find the head associated with them.
-Additionally, a head may be "enabled" or "disabled" by switching the "enabled" key to true or
-false. This can be used as an indicator to programs processing OCES-enabled GlTF files as
-to whether or not to, for example, render from this head, and will override any true "enabled"
-values of any eyes below it in the scene hierarchy, but will not override false "enabled"
-values of any eyes below it in the scene hierarchy. In other words, an individual eye's
-enabled-ness will be the binary inclusive or of the eye's "enabled" value and its associated
-head's "enabled" value.
+#### generator
+#### creationDatetime
+#### version
+#### mirrorPlanes
+#### name
+#### species
+#### length_units
+#### eyes
 
-#### Keyword Properties
-
-These are the keyword properties for head objects
-
-| Key | Type | Default | Comment |
-| --- | ---- | ------- | ------- |
-| head | boolean | n/a | Implicitly only ever used in the "true" state. |
-
+### nodes section
