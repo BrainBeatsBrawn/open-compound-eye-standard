@@ -20,7 +20,7 @@ coordinate system, and each eye type determines which ommatidial property types 
 
 ### Extensions section
 
-OCES requires a root-level extensions section whcih holds metadata such as the program that generated the OCES file and a creation datestamp.
+OCES requires a root-level extensions section which records the program that generated the OCES file, a creation datestamp and the OCES version that the file complies with.
 
 This is the example C. Velox OCES file's extensions
 
@@ -30,33 +30,17 @@ This is the example C. Velox OCES file's extensions
     "OCES" : {
       "generator" : { "program" : "oces::writer", "version" : "0.1" },
       "creationDatetime" : "2026-05-13T19:56:00Z",
-      "version" : "0.1",
-      "mirrorPlanes" : [
-        { "normal" : "X", "position" : [0,0,0] }
-      ],
-      "name" : "cvelox1_mm",
-      "species" : "Cataglyphis Velox",
-      "length_units" : "mm",
-      "eyes" : [
-      {
-        "ommatidialProperties" : {
-          "POSITION" : 0,
-          "ORIENTATION" : 1,
-          "FOCAL_OFFSET" : 2,
-          "DIAMETER" : 3
-        }
-      }
-      ],
-      "ommatidialProperties" : [
-        { "type" : "ACCESSOR", "value" : 0 },
-        { "type" : "ACCESSOR", "value" : 1 },
-        { "type" : "ACCESSOR", "value" : 2 },
-        { "type" : "ACCESSOR", "value" : 4 }
-      ]
+      "version" : "0.5.0"
     }
   },
 ...
 ```
+
+| Key | Type | Comment |
+| -- | -- | -- |
+| version | String | **Must** be provided. A string representing the version of the OCES standard that the file data complies with. Must be in the format of *major.minor.fix*.
+| generator | Object: { "program" : String, "version" : String } | **Should** be provided. A simple object consisting of *program* and *version* keys. |
+| creationDatetime | String | Should be provided. A single string showing date-time creation of the file. Must follow ISO 8601, as implemented through RFC 3339's date-time ABNF rule (e.g. YYYY-MM-DDThh:mm:ss), full specification recommended, should extend to at least minute resolution). When parsing this it is strongly recommended to use an external trusted library. |
 
 #### generator
 #### creationDatetime
