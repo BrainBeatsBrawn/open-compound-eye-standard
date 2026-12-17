@@ -22,7 +22,7 @@ coordinate system, and each eye type determines which ommatidial property types 
 
 OCES requires a root-level extensions section which records the program that generated the OCES file, a creation datestamp and the OCES version that the file complies with.
 
-This is the example C. Velox OCES file's extensions
+This is the example C. Velox OCES file's extensions:
 
 ```json
 ...
@@ -40,15 +40,10 @@ This is the example C. Velox OCES file's extensions
 | -- | -- | -- |
 | version | String | **Must** be provided. A string representing the version of the OCES standard that the file data complies with. Must be in the format of *major.minor.fix*.
 | generator | Object: { "program" : String, "version" : String } | **Should** be provided. A simple object consisting of *program* and *version* keys. |
-| creationDatetime | String | Should be provided. A single string showing date-time creation of the file. Must follow ISO 8601, as implemented through RFC 3339's date-time ABNF rule (e.g. YYYY-MM-DDThh:mm:ss), full specification recommended, should extend to at least minute resolution). When parsing this it is strongly recommended to use an external trusted library. |
+| creationDatetime | String | **Should** be provided. A single string showing date-time creation of the file. Must follow ISO 8601, as implemented through RFC 3339's date-time ABNF rule (e.g. YYYY-MM-DDThh:mm:ss), full specification recommended, should extend to at least minute resolution. When parsing this it is strongly recommended to use an external trusted library. |
 
-#### generator
-#### creationDatetime
-#### version
-#### mirrorPlanes
-#### name
-#### species
-#### length_units
-#### eyes
+### Nodes section
 
-### nodes section
+Like any glTF file, an OCES file contains a list of nodes to describe elements of the represented objects.
+In OCES, the nodes are extended with some additional information.
+Every OCES file must have a coordinate frame node, which then has as children nodes for the main/measured eye(s), any mirrored eye and optionally, a head mesh.
